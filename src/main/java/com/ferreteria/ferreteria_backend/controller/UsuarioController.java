@@ -73,7 +73,7 @@ public class UsuarioController {
                 : "CLIENTE";
 
         if (!ROLES_VALIDOS.contains(rolSolicitado)) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Rol no válido. Use ADMIN, VENDEDOR o CLIENTE"));
+            return ResponseEntity.badRequest().body(Map.of("error", "Rol no válido. Use ADMIN, VENDEDOR, CLIENTE "));
         }
 
         Usuario usuario = new Usuario();
@@ -119,7 +119,7 @@ public class UsuarioController {
         if (datosActualizados.getRol() != null && !datosActualizados.getRol().isBlank()) {
             String nuevoRol = datosActualizados.getRol().trim().toUpperCase();
             if (!ROLES_VALIDOS.contains(nuevoRol)) {
-                return ResponseEntity.badRequest().body(Map.of("error", "Rol no válido. Use ADMIN, VENDEDOR o CLIENTE"));
+                return ResponseEntity.badRequest().body(Map.of("error", "Rol no válido. Use ADMIN, VENDEDOR, CLIENTE"));
             }
             usuario.setRol(nuevoRol);
         }
